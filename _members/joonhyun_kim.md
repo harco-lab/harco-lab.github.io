@@ -13,7 +13,7 @@ links:
 tier: alumni
 ---
 
-#### **<i class="fas fa-paper-plane"></i> Current Affiliation : [ADAM](https://ai-dam.ai/)**
+#### **<i class="fas fa-paper-plane"></i> Current Affiliation : [Roboe Technologies](https://www.roboe.ai/en)**
 
 I'm interested in AI and robot control theory.
 I have experience in supervised learning using Classical ML/DL techniques,  

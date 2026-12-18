@@ -10,7 +10,7 @@ links:
   home-page: https://sites.google.com/view/jaepil-jang?usp=sharing
 tier: alumni
 ---
-#### **<i class="fas fa-paper-plane"></i> Current Affiliation : [Korea Institute of Science and  Technology (KIST)](https://www.kist.re.kr/ko/index.do)**
+#### **<i class="fas fa-paper-plane"></i> Current Affiliation : Ph.D. Student, [University of Central Florida (UCF)](https://www.ucf.edu/)**
 
 #### **Research intersts**
 - *Whole Body Control* 
