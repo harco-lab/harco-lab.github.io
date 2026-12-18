@@ -24,7 +24,7 @@ tier: alumni
 
 #### **Education**
 - *(2019.02~2023.02) B.S. Robotics Engineering, Hanyang University(ERICA)*
-- *(2023.03~present) B.S. Dept. of Convergence Robot System, Hanyang University(Seoul)*
+- *(2023.03~2025.02) M.S. Dept. of Convergence Robot System, Hanyang University(Seoul)*
 
 
 #### **Projects**

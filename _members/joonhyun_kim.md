@@ -27,7 +27,7 @@ and based on these, I am working on a project to apply them to Robot Control and
 
 #### **Education**
 - (Mar. 2017 – Feb. 2023) B.S. Robotics Engineering, Hanyang University(ERICA)
-- (Mar. 2023 – Feb. 2026) M.S. Candidate, Applied Artificial Intelligence, Hanyang University
+- (Mar. 2023 – Feb. 2026) M.S. Applied Artificial Intelligence, Hanyang University
 
 #### **Projects**
 - *Development of the Stewart Platform Suspension Algorithm for Automobile*

@@ -25,7 +25,7 @@ tier: alumni
 
 #### **Education**
 - *(2022.02) B.S. Robotics Engineering, Hanyang University* 
-- *(2022.03~present) M.S. Candidate*
+- *(2022.03~2024.02) M.S. Convergence Robot System, Hanyang University*
 
 #### **Projects**
 - *KSME CONFERENCE BIOENGINEERING DIVISION/ Reliability of 3-degrees of freedom passive wrist stiffness measurement using active robotic apparatus.*

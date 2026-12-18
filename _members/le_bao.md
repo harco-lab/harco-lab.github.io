@@ -26,7 +26,7 @@ tier: alumni
 
 #### **Employment**
 
-- *(2024.09~present) Post-Doc. Research Institute of Engineering & Technology, Hanyang University*
+- *(2024.09~2025.08) Post-Doc. Research Institute of Engineering & Technology, Hanyang University*
 
 
 

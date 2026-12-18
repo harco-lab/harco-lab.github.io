@@ -21,7 +21,7 @@ tier: alumni
 - *(2017.02) M.S. Interdisciplinary Engineering Systems, Hanyang University*
 - *(2022.02) Ph.D. Mechatronics Engineering, Hanyang University*
 - *(2019.12~2020.06) KU Leuven (Diepenbeek), Student for International Scholar Faculty of Engineering Technology*
-- *(2022.03~present) Postdoc Researcher*
+- *(2022.03~2023.06) Postdoc Researcher*
 
 #### **Projects**
 - *작업 환경을 고려한 로봇 그리핑 디바이스의 안정적인 파지 및 시뮬레이션 기술 연구*

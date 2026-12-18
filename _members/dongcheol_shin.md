@@ -14,7 +14,7 @@ tier: alumni
 
 #### **Education**
 - *(2020.02) B.S. Mechanical Engineering, Incheon National University*
-- *(2020.02~present) M.S. Candidate Convergence Robot System, Hanyang University*
+- *(2022.03~2024.02) M.S. Convergence Robot System, Hanyang University*
 
 
 #### **Projects**
