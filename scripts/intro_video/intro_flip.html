@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<!--
+  The lab's intro video, flip version, drawn frame by frame by render.mjs.
+
+  The frame starts white. Each slot of the mosaic holds a card with a white
+  back, and the cards turn over in place to show the photos of the homepage
+  mosaic (images/main_img/hero_mosaic.jpg): first a few, one at a time, then a
+  wave from the centre out to the edges. The homepage hero follows: the white
+  wash, the HARCO logo, the lab name and the affiliation, styled as in
+  _sass/home.scss.
+-->
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ffffff; }
+  canvas#c { position: absolute; inset: 0; }
+  /* The cards that are turning over; settled ones are drawn on canvas#c */
+  .cards { position: absolute; inset: 0; transform-origin: 960px 540px; }
+  .card { position: absolute; display: none; }
+  /* Same white wash as .home_hero::before */
+  .wash {
+    position: absolute; inset: 0; opacity: 0; transform-origin: 960px 540px;
+    background:
+      radial-gradient(ellipse 56% 60% at 50% 50%,
+        rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 55%, rgba(255, 255, 255, 0) 100%),
+      rgba(255, 255, 255, 0.68);
+  }
+  /* Same layout as .home_hero_content, drawn 1.5x for a 1080p frame */
+  .content { position: absolute; left: 50%; top: 540px; transform: translate(-50%, -50%); }
+  .content_inner { width: 760px; zoom: 1.5; text-align: center; }
+  .content_inner > * { opacity: 0; }
+  .logo { display: block; width: 100%; max-width: 640px; height: auto; margin: 0 auto; }
+  .title {
+    margin: 28px 0 0; font-family: "Inter", sans-serif; font-size: 1.55rem; font-weight: 500;
+    letter-spacing: -0.005em; line-height: 1.3; color: #1d1d1b;
+  }
+  .title b { font-weight: 700; color: #1f3b6e; }
+  .affiliation {
+    margin: 14px 0 0; font-family: "Inter", sans-serif; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.16em; line-height: 1.6; text-transform: uppercase; color: #4a4a48;
+  }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<div class="cards" id="cards"></div>
+<div class="wash" id="wash"></div>
+<div class="content"><div class="content_inner">
+  <img class="logo" id="logo" alt="" />
+  <h1 class="title" id="title"><b>H</b>um<b>A</b>n-<b>R</b>obot <b>CO</b>llaboration Lab</h1>
+  <p class="affiliation" id="affiliation"><span>Department of Robotics</span> · <span>Hanyang University</span></p>
+</div></div>
+<script>
+const DURATION = 8;
+const COLS = 10, ROWS = 5;          // same grid as scripts/build_hero_mosaic.py
+const SRC_W = 239, SRC_H = 149;     // tile size inside hero_mosaic.jpg
+const TILE_W = 192, TILE_H = 120;   // tile size in the 1920x1080 frame
+const BAND_Y = (1080 - ROWS * TILE_H) / 2;
+const EXTRA_ROWS = 2;               // rows added above and below to fill the frame
+const PERSPECTIVE = 800;            // camera distance for each card's own turn, px
+const PAD = 1;                      // transparent edge, so turned cards stay smooth
+
+const params = new URLSearchParams(location.search);
+const mosaic = new Image();
+mosaic.src = params.get("mosaic");
+document.getElementById("logo").src = params.get("logo");
+
+// Seeded random numbers, so every render gives the same video
+function mulberry32(a) {
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rand = mulberry32(2026);
+const shuffle = (list) => {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+};
+
+// Each slot shows one photo of hero_mosaic.jpg. The middle rows are the
+// mosaic as it is; the extra rows reuse its photos, never next to the same one.
+const source = new Map();
+for (let row = 0; row < ROWS; row++)
+  for (let col = 0; col < COLS; col++) source.set(`${col},${row}`, row * COLS + col);
+const extraRows = [];
+for (let k = 1; k <= EXTRA_ROWS; k++) extraRows.push(-k, ROWS - 1 + k);
+for (const row of extraRows.sort((a, b) => Math.abs(a - 2) - Math.abs(b - 2))) {
+  for (let col = 0; col < COLS; col++) {
+    const near = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]
+      .map(([dc, dr]) => source.get(`${col + dc},${row + dr}`)).filter((v) => v !== undefined);
+    let pick;
+    do pick = Math.floor(rand() * COLS * ROWS); while (near.includes(pick));
+    source.set(`${col},${row}`, pick);
+  }
+}
+
+const slotX = (tile) => tile.col * TILE_W;
+const slotY = (tile) => BAND_Y + tile.row * TILE_H;
+const tiles = [...source.entries()].map(([key, src]) => {
+  const [col, row] = key.split(",").map(Number);
+  const tile = { col, row, srcCol: src % COLS, srcRow: Math.floor(src / COLS) };
+  tile.cx = slotX(tile) + TILE_W / 2;
+  tile.cy = slotY(tile) + TILE_H / 2;
+  return tile;
+});
+
+// The first cards turn over one at a time, spread over the mosaic's own rows
+const SOLO = 5, SOLO_GAP = 0.4;
+const solos = [];
+for (const tile of shuffle(tiles.filter((t) => t.row >= 0 && t.row < ROWS))) {
+  if (solos.length === SOLO) break;
+  if (solos.every((s) => Math.abs(s.col - tile.col) > 2 || Math.abs(s.row - tile.row) > 1)) solos.push(tile);
+}
+solos.forEach((tile, i) => Object.assign(tile, {
+  kind: "solo", start: 0.25 + SOLO_GAP * i, length: 0.9, ax: 0, ay: 1,
+}));
+
+// The rest turn over in a wave from the centre outward, about their upright
+// axis, each tipping away from the centre as the wave passes.
+const WAVE_START = 2.0, WAVE_SPREAD = 2.3;
+const rest = tiles.filter((t) => !t.kind);
+const farthest = Math.max(...rest.map((t) => Math.hypot(t.cx - 960, t.cy - 540)));
+for (const tile of rest) {
+  const dx = tile.cx - 960, dy = tile.cy - 540, d = Math.hypot(dx, dy);
+  Object.assign(tile, {
+    kind: "wave", start: WAVE_START + WAVE_SPREAD * (d / farthest) + (rand() - 0.5) * 0.1,
+    length: 0.8, ax: 0, ay: dx < 0 ? -1 : 1,
+  });
+}
+[...tiles].sort((a, b) => a.start - b.start).forEach((tile, i) => (tile.z = i));
+
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOutBack = (x, c1 = 1.2) => 1 + (c1 + 1) * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+const phase = (t, from, length) => clamp((t - from) / length);
+
+// A card's turn at progress p: 180 is its white back up, 0 its photo up.
+// Wave cards swing a little past and settle back.
+const turnAt = (tile, p) => tile.kind === "solo"
+  ? 180 * (1 - easeInOutCubic(p))
+  : 180 * (1 - easeOutBack(clamp(p / 0.85)));
+
+const ctx = document.getElementById("c").getContext("2d");
+const cardLayer = document.getElementById("cards");
+const wash = document.getElementById("wash");
+for (const tile of tiles) {
+  const card = document.createElement("canvas");
+  card.className = "card";
+  card.width = TILE_W + 2 * PAD;
+  card.height = TILE_H + 2 * PAD;
+  card.style.left = `${slotX(tile) - PAD}px`;
+  card.style.top = `${slotY(tile) - PAD}px`;
+  card.style.zIndex = tile.z;
+  cardLayer.appendChild(card);
+  tile.card = card;
+  tile.cardCtx = card.getContext("2d");
+}
+
+function drawCard(tile, turn) {
+  const c = tile.cardCtx;
+  c.clearRect(0, 0, tile.card.width, tile.card.height);
+  if (Math.abs(turn) < 90) {
+    c.drawImage(mosaic, tile.srcCol * SRC_W, tile.srcRow * SRC_H, SRC_W, SRC_H, PAD, PAD, TILE_W, TILE_H);
+  } else {
+    c.fillStyle = "#ffffff";
+    c.fillRect(PAD, PAD, TILE_W, TILE_H);
+  }
+  // Turned away from the light, the card darkens
+  c.fillStyle = `rgba(10, 18, 34, ${0.28 * Math.abs(Math.sin((turn * Math.PI) / 180))})`;
+  c.fillRect(PAD, PAD, TILE_W, TILE_H);
+}
+
+window.render = (t) => {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, 1920, 1080);
+
+  // A slow push-in once the mosaic is complete
+  const zoom = 1 + 0.035 * easeInOutCubic(phase(t, 5.0, 3.0));
+  ctx.setTransform(zoom, 0, 0, zoom, 960 * (1 - zoom), 540 * (1 - zoom));
+  cardLayer.style.transform = wash.style.transform = `scale(${zoom})`;
+
+  // Settled photos on the canvas, the cards still turning on top of it
+  for (const tile of tiles) {
+    const p = phase(t, tile.start, tile.length);
+    if (p >= 1) {
+      ctx.drawImage(mosaic, tile.srcCol * SRC_W, tile.srcRow * SRC_H, SRC_W, SRC_H, slotX(tile), slotY(tile), TILE_W, TILE_H);
+    }
+    if (p <= 0 || p >= 1) {
+      tile.card.style.display = "none";
+      continue;
+    }
+    const turn = turnAt(tile, p);
+    drawCard(tile, turn);
+    tile.card.style.display = "block";
+    tile.card.style.transform = `perspective(${PERSPECTIVE}px) rotate3d(${tile.ax}, ${tile.ay}, 0, ${turn}deg)`;
+  }
+
+  // The homepage hero: white wash, then logo, title and affiliation
+  wash.style.opacity = easeInOutCubic(phase(t, 5.3, 0.8));
+  for (const [id, from] of [["logo", 5.8], ["title", 6.05], ["affiliation", 6.3]]) {
+    const p = easeOutCubic(phase(t, from, 0.8));
+    const el = document.getElementById(id);
+    el.style.opacity = p;
+    el.style.transform = `translateY(${(1 - p) * 14}px)`;
+  }
+};
+
+window.ready = Promise.all([
+  new Promise((r) => (mosaic.complete ? r() : (mosaic.onload = r))),
+  new Promise((r) => { const logo = document.getElementById("logo"); logo.complete ? r() : (logo.onload = r); }),
+  document.fonts.load('500 24px "Inter"'),
+  document.fonts.load('600 12px "Inter"'),
+  document.fonts.load('700 24px "Inter"'),
+]).then(() => document.fonts.ready);
+window.DURATION = DURATION;
+</script>
+</body>
+</html>

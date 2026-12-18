@@ -63,6 +63,8 @@ Images:
 | Refresh YouTube videos | `python3 scripts/scrape_youtube.py` |
 | Update patents from `assets/source/HARCO_patent_list.xlsx` | `python3 scripts/update_patents_json.py` |
 | Rebuild the homepage mosaic | `python3 scripts/build_hero_mosaic.py` |
+| Render the intro video from the mosaic (Node 22, Chrome, ffmpeg) | `node scripts/intro_video/render.mjs` |
+| Render the intro video's flip version | `node scripts/intro_video/render.mjs --flip` |
 
 GitHub Actions also refresh YouTube daily and open a publication update PR
 weekly.
