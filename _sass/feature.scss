@@ -12,7 +12,9 @@
     flex-shrink: 0;
     // box-shadow: $shadow;
 
+    // Block, so no gap for text descenders opens below the image
     img {
+      display: block;
       width: 100%;
     }
   }

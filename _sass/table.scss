@@ -10,6 +10,14 @@
   table {
     margin: 0 auto;
     border-collapse: collapse;
+    // Tables do not inherit these from the page: they kept this look before
+    // the doctype took pages out of quirks mode.
+    font-size: medium;
+    font-weight: normal;
+    font-style: normal;
+    line-height: normal;
+    white-space: normal;
+    text-align: start;
 
     th,
     td {

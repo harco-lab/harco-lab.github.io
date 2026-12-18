@@ -12,6 +12,11 @@
     max-width: 100%;
     max-height: 100%;
     // box-shadow: $shadow;
+
+    // Block, so no gap for text descenders opens below the image
+    img {
+      display: block;
+    }
   }
 
   // Without an explicit width, keep a large figure from filling the page

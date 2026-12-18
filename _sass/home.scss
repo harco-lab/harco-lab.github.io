@@ -196,6 +196,8 @@
   color: #4a4a48;
 }
 .topic_card_more {
+  // Block, so its line is sized by its own smaller font, not the card's
+  display: block;
   font-family: "Inter", sans-serif;
   font-size: 0.85rem;
   font-weight: 500;

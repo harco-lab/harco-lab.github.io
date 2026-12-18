@@ -2,6 +2,11 @@
 opacity: 0.3;
 }
 
+// Block, so no gap for text descenders opens below the title image
+.workshop img {
+display: block;
+}
+
 .text {
 position: absolute;
 top: 50%;

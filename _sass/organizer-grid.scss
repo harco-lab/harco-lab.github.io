@@ -12,7 +12,9 @@
     min-width: 0;
 }
 
+// Block, so no gap for text descenders opens below the photo
 .organizer_container img {
+    display: block;
     max-width: 100%;
     height: auto;
 }
