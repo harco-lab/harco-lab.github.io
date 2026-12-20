@@ -50,6 +50,15 @@
         "category": "book"
     },
     {
+        "title": "Posture Stabilization Control Framework for Lower Extremity Exoskeletons Operation in Protective-mission-oriented Tasks",
+        "authors": "Dong-gyu Lee, Hoei Jin Kim, Yushin Choi, Seongmin Ha, Joonkyu No, Soonwoong Hwang, Jae-kwan Ryu, Wansoo Kim",
+        "year": 2026,
+        "journal": "Journal of Institute of Control, Robotics and Systems",
+        "link": "https://doi.org/hctphp",
+        "category": "journal",
+        "doi": "10.5302/j.icros.2026.25.0279"
+    },
+    {
         "title": "Scale-Invariant Manipulability Shape Tracking Across Heterogeneous Manipulators",
         "authors": "G Kwon, D Lee, K Li, S Hwang, W Kim",
         "year": 2026,
@@ -59,11 +68,12 @@
     },
     {
         "title": "Spatial and Semantic Reasoning for LLM-Driven Robot Navigation via MCP",
-        "authors": "J Lee, J Park, W Kim",
+        "authors": "Jungsoo Lee, Jaegyun Park, Wansoo Kim",
         "year": 2026,
-        "journal": "arXiv preprint arXiv:2609.27340, 2026",
-        "link": "https://scholar.google.com/citations?view_op=view_citation&hl=ko&user=o7u_E8wAAAAJ&pagesize=100&citation_for_view=o7u_E8wAAAAJ:LjlpjdlvIbIC",
-        "category": "arxiv"
+        "journal": "2026 26th International Conference on Control, Automation and Systems (ICCAS)",
+        "link": "https://doi.org/hcw7s3",
+        "category": "conference",
+        "doi": "10.23919/iccas71419.2026.11813616"
     },
     {
         "title": "방호-임무 수행을 위한 하지 외골격로봇의 자세 안정 제어 운용 프레임워크",
@@ -91,6 +101,15 @@
         "category": "conference"
     },
     {
+        "title": "Development of a Terrain-specific Modified Gait Index Using the AnyBody Modeling System",
+        "authors": "Yoon-Seo Kim, Seong-Min Ha, Joon-Kyu No, Soonwoong Hwang, Wansoo Kim",
+        "year": 2025,
+        "journal": "Journal of Institute of Control, Robotics and Systems",
+        "link": "https://doi.org/hctphq",
+        "category": "journal",
+        "doi": "10.5302/j.icros.2025.25.0116"
+    },
+    {
         "title": "Geo-LSTM: A Geometry and Temporal Feature Fusion Algorithm for Multi-Sensor 3D Localization",
         "authors": "Kai Li, Le Bao, Wansoo Kim",
         "year": 2025,
@@ -114,6 +133,15 @@
         "journal": "제어로봇시스템학회 국내학술대회 논문집, 689-690, 2025",
         "link": "https://scholar.google.com/citations?view_op=view_citation&hl=ko&user=o7u_E8wAAAAJ&cstart=100&pagesize=100&citation_for_view=o7u_E8wAAAAJ:t6usbXjVLHcC",
         "category": "conference"
+    },
+    {
+        "title": "Nonlinear Optimization-based Real-time Trajectory Planning for Cooperative Transport of Heterogeneous Mobile Manipulators",
+        "authors": "Seokhwan Hwang, Jihwan Oh, Jungsoo Lee, Soonwoong Hwang, Wansoo Kim",
+        "year": 2025,
+        "journal": "Journal of Institute of Control, Robotics and Systems",
+        "link": "https://doi.org/hctphr",
+        "category": "journal",
+        "doi": "10.5302/j.icros.2025.25.0117"
     },
     {
         "title": "Pelvic IMU-Based Gait Phase Classification using Kernel-Embedded ELM: A Preliminary Validation Framework for Future Hemiplegic Gait Applications",
@@ -314,11 +342,12 @@
     },
     {
         "title": "Design and Validation of Tunable Stiffness Actuator using Soft-Rigid Combined Layer Jamming Mechanism",
-        "authors": "S Ham, BB Kang, K Abishek, H Lee, W Kim",
+        "authors": "Seoyeon Ham, Brian Byunghyun Kang, Kevin Abishek, Hyunglae Lee, Wansoo Kim",
         "year": 2023,
-        "journal": "2023 IEEE International Conference on Soft Robotics (RoboSoft), 1-6, 2023",
-        "link": "https://scholar.google.com/citations?view_op=view_citation&hl=ko&user=o7u_E8wAAAAJ&pagesize=100&citation_for_view=o7u_E8wAAAAJ:vRqMK49ujn8C",
-        "category": "conference"
+        "journal": "2023 IEEE International Conference on Soft Robotics (RoboSoft)",
+        "link": "https://doi.org/hcv7kj",
+        "category": "conference",
+        "doi": "10.1109/robosoft55895.2023.10121975"
     },
     {
         "title": "Investigating the Usability of Collaborative Robot Control Through Hands-Free Operation Using Eye Gaze and Augmented Reality",
