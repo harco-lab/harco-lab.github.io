@@ -1,5 +1,13 @@
 [
   {
+    "id": "RLYKADoKz58",
+    "title": "2026 MERRY HARCO MAS!",
+    "published": "2026-12-22T04:40:37+00:00",
+    "date": "2026-12-22",
+    "url": "https://www.youtube.com/watch?v=RLYKADoKz58",
+    "thumbnail": "https://i3.ytimg.com/vi/RLYKADoKz58/hqdefault.jpg"
+  },
+  {
     "id": "gTStmzZYJjM",
     "title": "Spatial and Semantic Reasoning for LLM-Driven Robot Navigation via MCP",
     "published": "2026-10-21T12:42:03+00:00",
@@ -41,7 +49,7 @@
   },
   {
     "id": "_6Pg47Ordgo",
-    "title": "MERRY HARCO MAS!",
+    "title": "2025 MERRY HARCO MAS!",
     "published": "2025-12-22T06:19:24+00:00",
     "date": "2025-12-22",
     "url": "https://www.youtube.com/watch?v=_6Pg47Ordgo",
@@ -54,13 +62,5 @@
     "date": "2025-09-18",
     "url": "https://www.youtube.com/watch?v=9StFx4lnvmc",
     "thumbnail": "https://i2.ytimg.com/vi/9StFx4lnvmc/hqdefault.jpg"
-  },
-  {
-    "id": "RW9_FgfxWzs",
-    "title": "ROS MCP Server Demo with Unitree GO2 Robot",
-    "published": "2025-09-10T01:45:01+00:00",
-    "date": "2025-09-10",
-    "url": "https://www.youtube.com/watch?v=RW9_FgfxWzs",
-    "thumbnail": "https://i3.ytimg.com/vi/RW9_FgfxWzs/hqdefault.jpg"
   }
 ]
