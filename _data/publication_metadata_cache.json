@@ -443,5 +443,71 @@
         "publisher": "2015 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)",
         "date": "2015-9",
         "link": "https://doi.org/hcq2z2"
+    },
+    "doi:10.5302/j.icros.2026.25.0279": {
+        "title": "Posture Stabilization Control Framework for Lower Extremity Exoskeletons Operation in Protective-mission-oriented Tasks",
+        "authors": [
+            "Dong-gyu Lee",
+            "Hoei Jin Kim",
+            "Yushin Choi",
+            "Seongmin Ha",
+            "Joonkyu No",
+            "Soonwoong Hwang",
+            "Jae-kwan Ryu",
+            "Wansoo Kim"
+        ],
+        "publisher": "Journal of Institute of Control, Robotics and Systems",
+        "date": "2026-1-1",
+        "link": "https://doi.org/hctphp"
+    },
+    "doi:10.23919/iccas71419.2026.11813616": {
+        "title": "Spatial and Semantic Reasoning for LLM-Driven Robot Navigation via MCP",
+        "authors": [
+            "Jungsoo Lee",
+            "Jaegyun Park",
+            "Wansoo Kim"
+        ],
+        "publisher": "2026 26th International Conference on Control, Automation and Systems (ICCAS)",
+        "date": "2026-10",
+        "link": "https://doi.org/hcw7s3"
+    },
+    "doi:10.5302/j.icros.2025.25.0116": {
+        "title": "Development of a Terrain-specific Modified Gait Index Using the AnyBody Modeling System",
+        "authors": [
+            "Yoon-Seo Kim",
+            "Seong-Min Ha",
+            "Joon-Kyu No",
+            "Soonwoong Hwang",
+            "Wansoo Kim"
+        ],
+        "publisher": "Journal of Institute of Control, Robotics and Systems",
+        "date": "2025-8-1",
+        "link": "https://doi.org/hctphq"
+    },
+    "doi:10.5302/j.icros.2025.25.0117": {
+        "title": "Nonlinear Optimization-based Real-time Trajectory Planning for Cooperative Transport of Heterogeneous Mobile Manipulators",
+        "authors": [
+            "Seokhwan Hwang",
+            "Jihwan Oh",
+            "Jungsoo Lee",
+            "Soonwoong Hwang",
+            "Wansoo Kim"
+        ],
+        "publisher": "Journal of Institute of Control, Robotics and Systems",
+        "date": "2025-8-1",
+        "link": "https://doi.org/hctphr"
+    },
+    "doi:10.1109/robosoft55895.2023.10121975": {
+        "title": "Design and Validation of Tunable Stiffness Actuator using Soft-Rigid Combined Layer Jamming Mechanism",
+        "authors": [
+            "Seoyeon Ham",
+            "Brian Byunghyun Kang",
+            "Kevin Abishek",
+            "Hyunglae Lee",
+            "Wansoo Kim"
+        ],
+        "publisher": "2023 IEEE International Conference on Soft Robotics (RoboSoft)",
+        "date": "2023-4-3",
+        "link": "https://doi.org/hcv7kj"
     }
 }
