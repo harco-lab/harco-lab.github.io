@@ -7,7 +7,6 @@ redirect_from:
   - /2025/12/22/news_christmas_vedio/
 ---
 
-Celebrating Teacher’s Day at HARCO Lab
 
 To celebrate the 2025 holiday season, members of **HARCO Lab** produced a special Christmas video titled **"MERRY HARCO MAS!"** featuring our latest robotic platforms.
 
