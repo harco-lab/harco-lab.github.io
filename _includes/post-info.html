@@ -1,12 +1,14 @@
+{%- comment -%} Link the author only when `member` names a member page, not "All Member" or several people. {%- endcomment -%}
+{%- assign member_page = site.members | where: "slug", include.member | first -%}
 <div class="post_info">
   {%- if include.author -%}
     <span>
       <i class="fas fa-feather-alt"></i>
-      {%- if include.member -%}
+      {%- if member_page -%}
       <a href="{{ include.member | prepend: 'members/' | relative_url }}">
       {%- endif -%}
         {{- include.author -}}
-      {%- if include.member -%}
+      {%- if member_page -%}
       </a>
       {%- endif -%}
     </span>
