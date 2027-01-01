@@ -14,7 +14,8 @@ tier: alumni
 
 
 #### **Education**
-- *(2019~present) B.S. Robotics Engineering, Hanyang University*
+- (Mar. 2019 – Feb. 2025) B.S. in Robotics Engineering, Hanyang University (ERICA)
+- (Mar. 2025 – Feb. 2027) M.S. in Robotics Engineering, Hanyang University (Seoul)
 
 
 
