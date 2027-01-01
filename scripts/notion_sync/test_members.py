@@ -84,7 +84,7 @@ class Members(test_api.Photo):
         self.assertEqual(new, old.replace("Quadratic Programming", "Convex Programming"))
         self.intro("한여울", "- GitHub: yeoul\n", "- LinkedIn: https://www.linkedin.com/in/x\n")
         old, new = self.only("_members/yeoul_han.md")["_members/yeoul_han.md"]
-        self.assertEqual(sync.front(new)["links"], {"email": "yeoul@example.com", "linked-in": "https://www.linkedin.com/in/x",
+        self.assertEqual(sync.front(new)["links"], {"email": "yeoul@example.com", "linkedin": "https://www.linkedin.com/in/x",
                                                     "home-page": "https://yeoul.example/me?usp=sharing"})
         self.assertEqual(new[sync.FRONT.match(new).end():], old[sync.FRONT.match(old).end():])
         self.intro("김하나", "- CV:", "- GitHub: abc\n- CV:")

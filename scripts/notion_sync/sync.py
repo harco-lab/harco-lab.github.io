@@ -54,7 +54,7 @@ FUNDERS = {
 UNIVERSITY_LOGO = "hanyang_erica_iucf.png"  # 일부 과제의 Funding에 지원기관 로고와 나란히 있다
 # 구성원 「홈페이지 소개」 맨 위 링크 목록의 이름 -> links 칸
 LINKS = {"이메일": "email", "Google Scholar": "google-scholar", "GitHub": "github", "홈페이지": "home-page",
-         "LinkedIn": "linked-in", "CV": "cv", "블로그": "blog"}
+         "LinkedIn": "linkedin", "CV": "cv", "블로그": "blog"}
 UNFINISHED = re.compile(r"\[\s*작성\s*\]")  # 노션 새 과제 템플릿에서 아직 안 채운 줄의 첫머리
 GUIDE = "# 노션에서 빈칸을 다 채우면 published: false 줄이 빠지고 공개된다."
 AFFILIATION = re.compile(r"(?m)^#{1,6}[ \t].*Current Affiliation[ \t]*:.*$")
