@@ -10,6 +10,7 @@ links:
   home-page: https://sites.google.com/view/lpigeon/home?authuser=1
   cv: ../assets/documents/cv/JungsooLee_CV.pdf
   github: lpigeon
+  linkedin: https://www.linkedin.com/in/jungsoo-lee-0a3499237/
 tier: phd
 ---
 
