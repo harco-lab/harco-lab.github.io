@@ -22,11 +22,6 @@
 
   {%- assign placeholder = "favicons/favicon.png" | relative_url -%}
 
-  {%- assign role = member.role | default: "" -%}
-  {%- if role -%}
-    {%- include role.html type=role -%}
-  {%- endif -%}
-
   {%- assign image = member.image | default: "" -%}
   <span class="portrait_image">
     <img
