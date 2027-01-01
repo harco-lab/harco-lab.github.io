@@ -68,14 +68,14 @@ class Scenario(unittest.TestCase):
         self.row("박세나")["position"] = "졸업생"
         c = self.sync_twice()
         self.assertEqual(list(c), ["_members/sena_park.md"])
-        self.assertEqual(self.lines(c, "_members/sena_park.md"), (["tier: fourth"], ["tier: alumni"]))
+        self.assertEqual(self.lines(c, "_members/sena_park.md"), (["tier: master"], ["tier: alumni"]))
 
     def test_b_master_to_phd(self):
         self.row("박세나")["position"] = "박사과정"
         c = self.sync_twice()
         self.assertEqual(list(c), ["_members/sena_park.md"])
         self.assertEqual(self.lines(c, "_members/sena_park.md"),
-                         (["description: M.S. Researcher", "tier: fourth"], ["description: Ph.D. Researcher", "tier: third"]))
+                         (["description: M.S. Researcher", "tier: master"], ["description: Ph.D. Researcher", "tier: phd"]))
 
     def test_c_new_member(self):
         self.data["members"].append({"id": "member-99", "name_ko": "홍길동", "name_en": "Gil Dong Hong", "position": "석사과정"})
@@ -83,7 +83,7 @@ class Scenario(unittest.TestCase):
         self.assertEqual(list(c), ["_members/gildong_hong.md"])
         text = c["_members/gildong_hong.md"].decode()
         self.assertIn("name: Gil Dong Hong\nimage:\ndescription: M.S. Researcher\n", text)
-        self.assertIn("tier: fourth\n", text)
+        self.assertIn("tier: master\n", text)
         self.assertIn("# 비어 있음: image(사진)", text)
 
     def test_d_english_name_change(self):

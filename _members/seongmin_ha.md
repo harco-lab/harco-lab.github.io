@@ -8,7 +8,7 @@ links:
   email: gktjdals9416@hanyang.ac.kr
   github: hsm9416
 
-tier: third
+tier: phd
 ---
 
 #### **Research intersts** 

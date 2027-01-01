@@ -7,7 +7,7 @@ aliases:
 links:
   email: jingwang1203@hanyang.ac.kr
   github: https://github.com/JeiSS1203
-tier: fourth
+tier: master
 ---
 #### **Research intersts**
 - *Human Robot Cooperation*

@@ -5,7 +5,7 @@ description: M.S. Researcher
 aliases:
 links:
   email: iittyy10@gmail.com
-tier: fourth
+tier: master
 ---
 #### **Research intersts**
 - Human Robot Interaction

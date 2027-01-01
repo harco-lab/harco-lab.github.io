@@ -146,7 +146,7 @@ class Members(test_api.Photo):
         self.newcomer()
         c = self.only("_members/gildong_hong.md", "images/members/gildong_hong.jpg")
         self.assertEqual(c["_members/gildong_hong.md"], (None, "---\nname: Gil Dong Hong\nimage: images/members/gildong_hong.jpg\n"
-                         "description: M.S. Researcher\naliases:\nlinks:\n  email: a@example.com\n  github: gd\ntier: fourth\n---\n"
+                         "description: M.S. Researcher\naliases:\nlinks:\n  email: a@example.com\n  github: gd\ntier: master\n---\n"
                          "#### **Education**\n- One\n"))
 
     def test_new_member_partial_then_filled(self):
@@ -156,7 +156,7 @@ class Members(test_api.Photo):
         r["intros"] = [{"label": "홈페이지 소개", "text": "- 이메일: a@example.com\n\nHello\n"}]
         c = self.only("_members/gildong_hong.md", "images/members/gildong_hong.png")["_members/gildong_hong.md"][1]
         self.assertNotIn("비어 있음", c)
-        self.assertTrue(c.endswith("tier: fourth\n---\nHello\n"), c)
+        self.assertTrue(c.endswith("tier: master\n---\nHello\n"), c)
 
     def test_new_member_not_created(self):
         r = self.newcomer(status="To onboard")

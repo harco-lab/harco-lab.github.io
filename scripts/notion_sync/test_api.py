@@ -186,7 +186,7 @@ class Photo(unittest.TestCase):
         rows["최네오"]["status"] = rows["서온"]["status"] = "Ex-employee"
         c = self.go()
         self.assertEqual(list(c), ["_members/neo_choi.md"])
-        self.assertEqual(c["_members/neo_choi.md"][1], c["_members/neo_choi.md"][0].replace("tier: fourth", "tier: alumni"))
+        self.assertEqual(c["_members/neo_choi.md"][1], c["_members/neo_choi.md"][0].replace("tier: master", "tier: alumni"))
         self.assertEqual(self.go(), {})
         rows["최네오"]["status"] = "Active Employee"
         self.assertEqual(list(self.go()), ["_members/neo_choi.md"])

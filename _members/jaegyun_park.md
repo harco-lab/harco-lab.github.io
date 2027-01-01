@@ -5,7 +5,7 @@ description: M.S. Researcher
 aliases:
   - name: Jaegyun Park
 links:
-tier: fourth
+tier: master
 ---
 #### **Research intersts**
 - *Manipulator Control*

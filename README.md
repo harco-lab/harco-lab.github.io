@@ -44,8 +44,8 @@ File names and front matter: [CONVENTIONS.md](CONVENTIONS.md).
 | Research post | `_posts/research/<robot_manipulation\|exoskeleton_robot\|robot_learning>/YYYY-MM-DD-<topic>.md` |
 | Post images | `images/<category>/`, research: `images/research/<area>/<topic>/`, project: `images/project/<topic>/` |
 
-Member `tier`: `pi`, `research_professor`, `second` (postdoc), `third`
-(Ph.D.), `fourth` (M.S.), `fifth` (B.S.), `alumni`.
+Member `tier`: `pi`, `research_professor`, `postdoc`, `phd`, `master`,
+`undergrad`, `alumni`.
 
 Images:
 

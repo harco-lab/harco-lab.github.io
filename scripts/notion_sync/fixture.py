@@ -26,11 +26,11 @@ PEOPLE = [
     ("김하나", "Hana Kim", "교수", "hana_kim", person("Hana Kim", "Associate Professor", "pi",
      f"  google-scholar: https://scholar.example/citations?user=a_b&hl=ko\n  email: hana@example.com\n  cv: {CV}\n#  github: old-name\n",
      "# Personal Data\n- **Name:** Hana Kim, Ph.D. \n\n# Activities\n## Reviewer\n- Journal A, Journal B \n## Editor\n- (*Oct 2022 - present*) Journal C")),
-    ("이두리", "Duri Lee", "박사과정", "duri_lee", person("Duri Lee", "Ph.D. Researcher", "third", "  email: duri@example.com\n  github: duri\n",
+    ("이두리", "Duri Lee", "박사과정", "duri_lee", person("Duri Lee", "Ph.D. Researcher", "phd", "  email: duri@example.com\n  github: duri\n",
      "PhD student working on HRI.\nLoves robots.\n\n" + PLAIN)),
-    ("박세나", "Sena Park", "석사과정", "sena_park", person("Sena Park", "M.S. Researcher", "fourth", "  email: sena@example.com\n", PLAIN)),
-    ("최네오", "Neo Choi", "석사과정", "neo_choi", person("Neo Choi ", "M.S. Researcher", "fourth", "", PLAIN)),
-    ("정다온", "Daon Jung", "학부연구생", "daon_jung", person("Daon Jung", "B.S. Researcher", "fifth", "", PLAIN)),
+    ("박세나", "Sena Park", "석사과정", "sena_park", person("Sena Park", "M.S. Researcher", "master", "  email: sena@example.com\n", PLAIN)),
+    ("최네오", "Neo Choi", "석사과정", "neo_choi", person("Neo Choi ", "M.S. Researcher", "master", "", PLAIN)),
+    ("정다온", "Daon Jung", "학부연구생", "daon_jung", person("Daon Jung", "B.S. Researcher", "undergrad", "", PLAIN)),
     ("한여울", "Yeoul Han", "졸업생", "yeoul_han", person("Yeoul Han", "M.S. Researcher", "alumni",
      "  email: yeoul@example.com\n  github: yeoul\n  home-page: https://yeoul.example/me?usp=sharing\n  \n",
      ICON + "Ph.D. Student, [Example University (EU)](https://eu.example/)**\n\n#### **Research intersts**\n- *Hierarchical Control*\n- *Quadratic Programming*\n\n\n\n#### **Projects**\n- *2017.03~2017.09*  \n  *Sample Project*")),
@@ -104,7 +104,7 @@ def notion_text(blocks):
 def site(root):
     """가짜 홈페이지 파일을 만든다. 일부는 실행 권한이 있는 파일이다(실제 저장소처럼)."""
     people = {f: t for _, _, _, f, t in PEOPLE if f}
-    people["old_student"] = person("Old Student", "B.S. Researcher", "fifth", "", PLAIN)
+    people["old_student"] = person("Old Student", "B.S. Researcher", "undergrad", "", PLAIN)
     for slug, text in people.items():
         sync.write(root / "_members" / f"{slug}.md", text.replace("@", slug, 1))
         sync.write(root / "images/members" / f"{slug}.jpg", picture((200, 260), "JPEG", (len(slug) * 9, 80, 120)))

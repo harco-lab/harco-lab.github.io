@@ -26,8 +26,8 @@ import photo
 import read_notion
 
 HERE = Path(__file__).resolve().parent
-TIERS = {"교수": "pi", "연구교수": "research_professor", "박사후연구원": "second",
-         "박사과정": "third", "석사과정": "fourth", "학부연구생": "fifth", "졸업생": "alumni"}
+TIERS = {"교수": "pi", "연구교수": "research_professor", "박사후연구원": "postdoc",
+         "박사과정": "phd", "석사과정": "master", "학부연구생": "undergrad", "졸업생": "alumni"}
 HIDDEN = "표시 안 함"
 LEFT = "Ex-employee"  # Members의 Status가 이 값이면 「홈페이지 직위」와 상관없이 졸업생
 # 「홈페이지 직위」가 빈칸일 때 쓰는 Position. 여기 없는 값(석박사통합과정, 연구지원 등)은 짐작하지 않고 알린다.
@@ -35,8 +35,8 @@ NEWCOMER = "To onboard"  # 아직 합류 전이라 새 파일을 만들지 않�
 POSITIONS = {**{p: p for p in ("교수", "연구교수", "박사후연구원", "박사과정", "석사과정")}, "학부연구원": "학부연구생"}
 GROUPS = {"수행중": "ongoing", "과제종료": "past"}
 # 사진 아래에 보이는 직위 문구. 졸업생은 재학 때 문구를 그대로 두는 것이 지금 홈페이지의 방식이다.
-DESCRIPTIONS = {"second": "Post-doc Researcher", "third": "Ph.D. Researcher",
-                "fourth": "M.S. Researcher", "fifth": "B.S. Researcher"}
+DESCRIPTIONS = {"postdoc": "Post-doc Researcher", "phd": "Ph.D. Researcher",
+                "master": "M.S. Researcher", "undergrad": "B.S. Researcher"}
 # 노션 「지원기관」 -> (fund 칸, 로고 파일, 링크). 지금 있는 과제 글에서 옮긴 값이다.
 FUNDERS = {
     "한국연구재단": ("NRF", "nrf.png", "https://www.nrf.re.kr/index"),

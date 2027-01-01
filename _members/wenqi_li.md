@@ -7,7 +7,7 @@ aliases:
   - Lee
 links:
   email: lwqaxx@gmail.com
-tier: third
+tier: phd
 ---
 
 #### **Research intersts**

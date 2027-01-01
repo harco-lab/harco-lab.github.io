@@ -8,7 +8,7 @@ links:
  email: min9317love@hanyang.ac.kr
  home-page: https://sites.google.com/hanyang.ac.kr/seungminchoi/main-page
  github: https://github.com/sm3304love
-tier: third
+tier: phd
 ---
 
 

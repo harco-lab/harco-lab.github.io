@@ -5,7 +5,7 @@ description: B.S. Researcher
 aliases:
 links:
   email: hedgehog25@hanyang.ac.kr
-tier: fifth
+tier: undergrad
 ---
 
 

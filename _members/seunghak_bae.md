@@ -5,7 +5,7 @@ description: B.S. Researcher
 aliases:
   - name: Seunghak Bae
 links:
-tier: fifth
+tier: undergrad
 ---
 #### **Research intersts**
 - *Human-Robot Interaction*

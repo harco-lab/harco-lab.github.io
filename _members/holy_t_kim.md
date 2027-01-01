@@ -5,7 +5,7 @@ description: B.S. Researcher
 aliases:
   - name: Holy. T. Kim
 links:
-tier: fifth
+tier: undergrad
 ---
 #### **Research intersts**
 - *Exoskeleton Control*

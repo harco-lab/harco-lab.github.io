@@ -10,7 +10,7 @@ links:
 #  github: github
  google-scholar: https://scholar.google.com/citations?user=00STfa0AAAAJ
  linkedin: https://www.linkedin.com/in/donggyu-lee-75093821b
-tier: third
+tier: phd
 ---
 
 
