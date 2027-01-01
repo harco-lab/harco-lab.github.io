@@ -6,7 +6,7 @@ aliases:
   - Inho
 links:
   email: inho7685@hanyang.ac.kr
-tier: fourth
+tier: alumni
 ---
 #### **Research intersts**
 - *Exoskeleton Robot*
