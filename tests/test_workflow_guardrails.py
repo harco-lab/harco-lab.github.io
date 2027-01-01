@@ -21,10 +21,11 @@ class WorkflowGuardrailTest(unittest.TestCase):
         self.assertIn("pull-requests: write", workflow)
         self.assertNotIn("git-auto-commit-action", workflow)
 
-    def test_notion_sync_runs_by_hand_and_opens_a_pull_request(self):
+    def test_notion_sync_runs_daily_and_opens_a_pull_request(self):
         workflow = Path(".github/workflows/sync-notion.yml").read_text(encoding="utf-8")
 
         self.assertIn("workflow_dispatch:", workflow)
+        self.assertRegex(workflow, r'cron: "\d+ \d+ \* \* \*"')
         self.assertNotIn("push:", workflow)
         self.assertIn("peter-evans/create-pull-request@", workflow)
         self.assertNotIn("git-auto-commit-action", workflow)

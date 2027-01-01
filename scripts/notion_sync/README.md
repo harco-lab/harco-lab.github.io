@@ -36,11 +36,11 @@ python3 scripts/notion_sync/mapping_lock.py lock   # mapping.json -> mapping.enc
 
 ## GitHub에서 실행
 
-GitHub의 Actions > Sync Notion > Run workflow를 누르면 노션을 한 번 읽고, 바뀐 것이 있으면 PR을 연다. `main`에는 바로 넣지 않는다.
+매일 05:17쯤(한국 시간) 노션을 한 번 읽고, 바뀐 것이 있으면 PR을 연다. Actions > Sync Notion > Run workflow를 누르면 바로 돈다. `main`에는 바로 넣지 않는다.
 
 - Secret 두 개가 필요하다: `NOTION_TOKEN`(노션 키), `NOTION_MAPPING_KEY`(짝 표 비밀번호).
 - 홈페이지 파일과 `mapping.enc`가 같은 PR에 들어간다. 병합해야 다음 실행이 거기서 이어진다.
-- 내용이 틀렸으면 PR을 고치지 말고 노션을 고친 뒤 다시 누른다. 병합하지 않고 닫으면 다음 실행 때 같은 PR이 다시 열린다.
+- 내용이 틀렸으면 PR을 고치지 말고 노션을 고친 뒤 다시 실행한다. 병합하지 않고 닫으면 다음 실행 때 같은 PR이 다시 열린다.
 - 실행 기록은 누구나 볼 수 있어 개수만 적는다. 알림 내용은 맥에서 `sync.py sync`로 본다.
 
 ## 시험
