@@ -21,6 +21,19 @@ class WorkflowGuardrailTest(unittest.TestCase):
         self.assertIn("pull-requests: write", workflow)
         self.assertNotIn("git-auto-commit-action", workflow)
 
+    def test_notion_sync_runs_by_hand_and_opens_a_pull_request(self):
+        workflow = Path(".github/workflows/sync-notion.yml").read_text(encoding="utf-8")
+
+        self.assertIn("workflow_dispatch:", workflow)
+        self.assertNotIn("push:", workflow)
+        self.assertIn("peter-evans/create-pull-request@", workflow)
+        self.assertNotIn("git-auto-commit-action", workflow)
+        # The repository is public: only the encrypted mapping may be committed.
+        paths = workflow.split("add-paths: |")[1].split("commit-message:")[0].split()
+        self.assertIn("scripts/notion_sync/mapping.enc", paths)
+        self.assertNotIn("scripts/notion_sync", paths)
+        self.assertNotIn("scripts/notion_sync/mapping.json", paths)
+
     def test_gitlab_sync_does_not_persist_github_credentials(self):
         workflow = Path(".github/workflows/sync_gitlab.yml").read_text(encoding="utf-8")
 
@@ -29,6 +42,7 @@ class WorkflowGuardrailTest(unittest.TestCase):
     def test_network_workflows_have_job_timeouts(self):
         for path in (
             ".github/workflows/sync_gitlab.yml",
+            ".github/workflows/sync-notion.yml",
             ".github/workflows/update-publications.yml",
             ".github/workflows/update-youtube.yml",
         ):

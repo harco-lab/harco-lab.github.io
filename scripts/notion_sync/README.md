@@ -20,9 +20,30 @@ python3 scripts/notion_sync/sync.py sync   # 바꿀 내용만 보여 준다
 필요한 것:
 
 - macOS, Python 3.9 이상, `pyyaml`, `pillow`, 홈페이지를 띄우는 Ruby 환경
-- 키체인의 노션 읽기 전용 키 (service `harco-homepage-notion`, account `harco`)
-- 이 폴더의 `mapping.json`: 노션 줄과 홈페이지 파일의 짝 표. 저장소에는 넣지 않으므로 쓰던 컴퓨터에서 따로 옮긴다.
+- 노션 읽기 전용 키: 맥 키체인 (service `harco-homepage-notion`, account `harco`) 또는 환경 변수 `NOTION_TOKEN`. 둘 다 있으면 환경 변수를 쓴다.
+- 이 폴더의 `mapping.json`: 노션 줄과 홈페이지 파일의 짝 표. 한글 이름과 과제명이 들어 있어 저장소에는 비밀번호로 잠근 `mapping.enc`만 넣는다.
+- 짝 표 비밀번호: 맥 키체인 (service `harco-homepage-mapping`, account `harco`) 또는 환경 변수 `NOTION_MAPPING_KEY`.
 - `main`이 아닌 브랜치. `main`에서는 멈춘다.
+
+## 짝 표 잠그기와 풀기
+
+```bash
+python3 scripts/notion_sync/mapping_lock.py open   # mapping.enc -> mapping.json. 맥에서 돌리기 전에
+python3 scripts/notion_sync/mapping_lock.py lock   # mapping.json -> mapping.enc. 맥에서 반영한 뒤에
+```
+
+맥에서 반영한 홈페이지 파일과 새로 잠근 `mapping.enc`는 같은 PR에 넣는다.
+
+## GitHub에서 실행
+
+GitHub의 Actions > Sync Notion > Run workflow를 누르면 노션을 한 번 읽고, 바뀐 것이 있으면 PR을 연다. `main`에는 바로 넣지 않는다.
+
+- Secret 두 개가 필요하다: `NOTION_TOKEN`(노션 키), `NOTION_MAPPING_KEY`(짝 표 비밀번호).
+- 홈페이지 파일과 `mapping.enc`가 같은 PR에 들어간다. 병합해야 다음 실행이 거기서 이어진다.
+- 내용이 틀렸으면 PR을 고치지 말고 노션을 고친 뒤 다시 누른다. 병합하지 않고 닫으면 다음 실행 때 같은 PR이 다시 열린다.
+- 실행 기록은 누구나 볼 수 있어 개수만 적는다. 알림 내용은 맥에서 `sync.py sync`로 본다.
+
+## 시험
 
 시험은 가짜 홈페이지로 돌며 노션과 네트워크를 쓰지 않는다.
 

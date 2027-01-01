@@ -2,9 +2,11 @@
 import io
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from PIL import Image
 
@@ -75,6 +77,24 @@ class Text(unittest.TestCase):
                 n.call(path, {})
         asked = " ".join(notion_api.MEMBER_COLUMNS + notion_api.PROJECT_COLUMNS)
         self.assertIsNone(re.search("Birthday|번호|이메일|시작년월", asked))
+
+
+class Key(unittest.TestCase):
+    def key(self, token, **keychain):
+        with mock.patch.dict(notion_api.os.environ, {notion_api.TOKEN: token}), mock.patch.object(notion_api.subprocess, "run", **keychain) as run:
+            return notion_api.read_key(), run.called
+
+    def test_token_is_used_before_keychain(self):
+        self.assertEqual(self.key(" from-github\n"), ("from-github", False))
+
+    def test_keychain_is_used_without_token(self):
+        # 등록하지 않은 GitHub Secret은 빈 글자로 들어온다.
+        self.assertEqual(self.key("", return_value=subprocess.CompletedProcess([], 0, "from-keychain\n")), ("from-keychain", True))
+
+    def test_missing_key_is_reported(self):
+        for keychain in ({"side_effect": FileNotFoundError}, {"return_value": subprocess.CompletedProcess([], 0, "\n")}, {"return_value": subprocess.CompletedProcess([], 44, "")}):
+            with self.subTest(keychain), self.assertRaises(notion_api.NotionError):
+                self.key("", **keychain)
 
 
 class Photo(unittest.TestCase):

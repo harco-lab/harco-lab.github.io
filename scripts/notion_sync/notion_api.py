@@ -1,5 +1,6 @@
-"""노션 API 조회 전용. 키는 맥 키체인에서 실행할 때마다 읽고 어디에도 출력하거나 저장하지 않는다."""
+"""노션 API 조회 전용. 키는 실행할 때마다 환경 변수나 맥 키체인에서 읽고 어디에도 출력하거나 저장하지 않는다."""
 import json
+import os
 import re
 import subprocess
 import time
@@ -11,19 +12,31 @@ from concurrent.futures import ThreadPoolExecutor
 API = "https://api.notion.com/v1/"
 VERSION = "2025-09-03"
 SERVICE, ACCOUNT = "harco-homepage-notion", "harco"
+TOKEN = "NOTION_TOKEN"  # GitHub Actions에서 쓰는 환경 변수. GitHub Secret의 키를 여기에 넣는다
 
 
 class NotionError(RuntimeError):
     pass
 
 
+def read_key(token=TOKEN, service=SERVICE, name="노션 키"):
+    """환경 변수(token)가 있으면 그것을, 없으면 맥 키체인(service)의 값을 쓴다."""
+    key = os.environ.get(token, "").strip()
+    if key:
+        return key
+    try:
+        r = subprocess.run(["/usr/bin/security", "find-generic-password", "-s", service, "-a", ACCOUNT, "-w"],
+                           capture_output=True, text=True, timeout=120)
+    except FileNotFoundError:  # 맥이 아니면 키체인이 없다
+        raise NotionError(f"{name}가 없음. 환경 변수 {token}에 넣어야 함") from None
+    if r.returncode or not r.stdout.strip():
+        raise NotionError(f"키체인에서 {name}를 읽지 못함 (항목 {service}, 코드 {r.returncode})")
+    return r.stdout.strip()
+
+
 class Notion:
     def __init__(self):
-        r = subprocess.run(["/usr/bin/security", "find-generic-password", "-s", SERVICE, "-a", ACCOUNT, "-w"],
-                           capture_output=True, text=True, timeout=120)
-        if r.returncode or not r.stdout.strip():
-            raise NotionError(f"키체인에서 노션 키를 읽지 못함 (항목 {SERVICE}, 코드 {r.returncode})")
-        self._key = r.stdout.strip()
+        self._key = read_key()
 
     def __repr__(self):
         return "<Notion>"
