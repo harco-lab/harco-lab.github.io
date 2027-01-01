@@ -9,7 +9,7 @@ tags:
   - Tendon
   - Gait Phase Detection
 fund: National Rehabilitation Center
-date_start: 2024-04-01
+date_start: 2024-03-11
 date_end: 2027-12-31
 role: Coordinator
 redirect_from:

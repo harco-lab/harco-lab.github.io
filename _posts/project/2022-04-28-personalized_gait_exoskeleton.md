@@ -10,7 +10,7 @@ tags:
   - Big data
   - Personalization
 fund: IITP
-date_start: 2020-04-01
+date_start: 2022-04-01
 date_end: 2023-12-31
 role: Coordinator
 redirect_from:
