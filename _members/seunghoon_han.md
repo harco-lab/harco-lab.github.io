@@ -1,4 +1,5 @@
-<!-- ---
+---
+published: false
 name: Seunghoon Han
 image: images/members/seunghoon_han.jpg
 description: B.S. Researcher
@@ -18,4 +19,3 @@ tier: undergrad
 
 #### **Education**
 - *(2020.03~) B.S. Electronics Engineering, Hanyang University ERICA*
- -->
