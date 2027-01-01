@@ -37,7 +37,7 @@ nav:
   include list.html
   data="members"
   component="portrait"
-  filters="tier: second" 
+  filters="tier: postdoc"
 %}
 
 ***
@@ -47,7 +47,7 @@ nav:
   include list.html
   data="members"
   component="portrait"
-  filters="tier: third" 
+  filters="tier: phd"
 %}
 
 ***
@@ -57,7 +57,7 @@ nav:
   include list.html
   data="members"
   component="portrait"
-  filters="tier: fourth" 
+  filters="tier: master"
 %}
 
 ***
@@ -67,7 +67,7 @@ nav:
   include list.html
   data="members"
   component="portrait"
-  filters="tier: fifth" 
+  filters="tier: undergrad"
 %}
 
 {% include section.html %}

@@ -6,7 +6,7 @@ aliases:
   - name: Geunwoo Kwon
 links:
   email: gunwoo00@hanyang.ac.kr
-tier: fourth
+tier: master
 ---
 
 #### **Research interests**

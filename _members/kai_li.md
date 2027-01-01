@@ -6,7 +6,7 @@ aliases:
   - likai
 links:
   email: likai991005@gmail.com
-tier: third
+tier: phd
 ---
 
 #### **Research intersts** 

@@ -19,8 +19,10 @@
     {%- assign tooltip = type.tooltip -%}
   {%- endif -%}
 
-  {%- assign link = type.link | replace: "$LINK", link -%}
-  
+  {%- comment -%} A full address is used as it is; a bare name goes into the address of its type. {%- endcomment -%}
+  {%- unless link contains "://" -%}
+    {%- assign link = type.link | replace: "$LINK", link -%}
+  {%- endunless -%}
 
   <a class="link" href="{{ link | relative_url }}" {% if tooltip %}data-tooltip="{{ tooltip }}"{% endif %} {% if icon %}data-icon="true"{% endif %} {% if text %}data-text="true"{% endif %} data-style="{{ include.style | default: '' }}">
     {%- if icon contains "fa-" -%}

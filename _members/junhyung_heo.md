@@ -4,7 +4,7 @@ image: images/members/junhyung_heo.png
 description: Ph.D. Researcher
 links:
   email: wnsgud606@hanyang.ac.kr
-tier: third
+tier: phd
 
 ---
 #### **Research intersts**

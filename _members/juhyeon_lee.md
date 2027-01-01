@@ -6,7 +6,7 @@ aliases:
   - Juhyeon
 links:
   email: wngus0908@hanyang.ac.kr
-tier: fourth
+tier: master
 ---
 
 Robotics Integrated PhD program student at Hanyang University, working on Exoskeleton and Soft Robotics.

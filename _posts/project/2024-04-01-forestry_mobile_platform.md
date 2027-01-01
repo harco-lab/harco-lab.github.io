@@ -8,7 +8,7 @@ tags:
   - Whole-body control
   - Mobile Manipulator
   - Floating base
-fund: NRF, Korea Forest Service
+fund: Korea Forest Service
 date_start: 2024-04-01
 date_end: 2028-12-31
 role: Coordinator
@@ -59,18 +59,8 @@ To achieve the scientific goals of this study, the following **Four Work Package
 ***
 
 #### Funding
-{% capture col1 %}
-{%
-  include feature.html
-  image="images/project/funders/nrf.png"
-  link='https://www.nrf.re.kr/index'
-%}
-{% endcapture %}
-{% capture col2 %}
 {%
   include feature.html
   image="images/project/funders/korea_forest_service.png"
   link='https://www.forest.go.kr'
 %}
-{% endcapture %}
-{% include two-col.html col1=col1 col2=col2 %}
